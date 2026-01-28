@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>방탈출 소감</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+  <div class="max-w-2xl mx-auto bg-white shadow-md rounded-lg p-6">
+    <h1 class="text-2xl font-bold text-center text-gray-800 mb-6">방탈출 소감</h1>
+    <form id="recordForm" class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-700">반</label>
+        <input type="text" id="class" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-green-500 focus:border-green-500">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700">번호</label>
+        <input type="text" id="number" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-green-500 focus:border-green-500">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700">이름</label>
+        <input type="text" id="name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-green-500 focus:border-green-500">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700">알게된 점</label>
+        <textarea id="learning" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-green-500 focus:border-green-500"></textarea>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700">소감</label>
+        <textarea id="opinion" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-green-500 focus:border-green-500"></textarea>
+      </div>
+      <div class="flex justify-between mt-6">
+        <button type="button" onclick="submitForm()" class="bg-green-500 text-white font-bold py-2 px-4 rounded hover:bg-green-600">
+          제출하기
+        </button>
+        <button type="reset" class="bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded hover:bg-gray-400">
+          초기화
+        </button>
+      </div>
+    </form>
+  </div>
+
+
+  <script>
+    function submitForm() {
+      // 입력된 데이터 가져오기
+      const formData = {
+        class: document.getElementById('class').value,
+        number: document.getElementById('number').value,
+        name: document.getElementById('name').value,
+        learning: document.getElementById('learning').value,
+        opinion: document.getElementById('opinion').value
+      };
+
+
+      // 구글 앱스 스크립트로 데이터 전송
+      google.script.run.withSuccessHandler(() => {
+        alert('성공적으로 저장되었습니다.');
+        document.getElementById('recordForm').reset();
+      }).withFailureHandler((error) => {
+        alert('오류가 발생했습니다: ' + error.message);
+      }).saveToSheet(formData);
+    }
+  </script>
+</body>
+</html>
+
